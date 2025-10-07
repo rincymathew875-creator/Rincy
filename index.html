@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Very First Hello World</title>
+  <style>
+    :root{
+      --bg: #0f172a;
+      --card: #0b1220ff;
+      --accent: #60a5fa;
+      --muted: #94a3b8;
+      --glass: rgba(255,255,255,0.04);
+    }
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+    body{
+      background: radial-gradient(1200px 600px at 10% 20%, rgba(96,165,250,0.08), transparent),
+                  radial-gradient(1000px 500px at 90% 80%, rgba(99,102,241,0.06), transparent),
+                  var(--bg);
+      color: #e6eef8;
+      display:flex;align-items:center;justify-content:center;padding:32px;box-sizing:border-box
+    }
+    .card{
+      width:min(760px,96%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.7);backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    h1{margin:0 0 8px 0;font-size:28px;display:flex;gap:12px;align-items:center}
+    p.lead{color:var(--muted);margin:0 0 18px 0}
+    .hello{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+      font-weight:700;padding:18px;border-radius:10px;background:var(--glass);display:inline-block;margin-bottom:16px;font-size:20px
+    }
+    .controls{display:flex;gap:10px;flex-wrap:wrap}
+    button{background:linear-gradient(180deg,var(--accent),#3b82f6);border:none;padding:10px 14px;border-radius:8px;color:white;font-weight:600;cursor:pointer}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent)}
+    input[type="text"]{padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;min-width:180px}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    .kbd{background:rgba(255,255,255,0.04);padding:6px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.02);font-family:ui-monospace}
+    .center{display:flex;gap:12px;align-items:center}
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>👋 My Very First <span style="color:var(--accent);">Hello World</span> Page</h1>
+    <p class="lead">A single-file HTML + CSS + JavaScript example. Edit the name and press <span class="kbd">Update</span> or click <span class="kbd">Greet</span> to see JavaScript in action.</p>
+
+    <div class="hello" id="greeting">Hello, world!</div>
+
+    <div class="controls">
+      <input id="nameInput" type="text" placeholder="Type a name (e.g. Rincy)" aria-label="name input" />
+      <button id="updateBtn">Update</button>
+      <button id="greetBtn">Greet</button>
+      <button id="consoleBtn" class="ghost">Log to Console</button>
+    </div>
+
+    <footer>
+      Tip: open your browser console (F12 or right-click → Inspect → Console) to see a message from JavaScript.
+    </footer>
+  </main>
+
+  <script>
+    // Simple JavaScript to show interactivity — no libraries required.
+    const greetingEl = document.getElementById('greeting');
+    const nameInput = document.getElementById('nameInput');
+    const updateBtn = document.getElementById('updateBtn');
+    const greetBtn = document.getElementById('greetBtn');
+    const consoleBtn = document.getElementById('consoleBtn');
+
+    // Set a friendly default name and show it in the placeholder
+    const defaultName = 'world';
+    nameInput.placeholder = 'Type a name (e.g. ' + defaultName + ')';
+
+    updateBtn.addEventListener('click', () => {
+      const name = nameInput.value.trim() || defaultName;
+      greetingEl.textContent = `Hello, ${name}!`;
+    });
+
+    greetBtn.addEventListener('click', () => {
+      const current = greetingEl.textContent;
+      // show a browser alert (simple but visible)
+      alert(current + ' — nice to meet you!');
+    });
+
+    consoleBtn.addEventListener('click', () => {
+      const now = new Date();
+      console.log('Hello page says hi — time:', now.toString());
+      // also show a small ephemeral message on the page
+      const old = greetingEl.textContent;
+      greetingEl.textContent = '👋 Check your console!';
+      setTimeout(() => greetingEl.textContent = old, 1400);
+    });
+
+    // Keyboard shortcut: Enter in the input updates greeting
+    nameInput.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') updateBtn.click();
+    });
+
+    // On first load, log to console so beginners know where to look
+    console.info('Welcome — this is your first Hello World page. Open the console to see this message.');
+  </script>
+</body>
+</html>
